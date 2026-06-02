@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Savishka</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        .container {
+            z-index: 10;
+            padding: 25px 20px;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 32px rgba(214, 51, 132, 0.15);
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.05);
+        }
+
+        p {
+            color: #66555a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .rose-box {
+            font-size: 60px;
+            margin: 10px auto 20px auto;
+            display: block;
+            animation: floatRose 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 77, 109, 0.4));
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .btn:active, .btn:hover {
+            background: linear-gradient(45deg, #ff1f4b, #ff4d6d);
+            transform: scale(1.05);
+        }
+
+        /* Floating Elements (Hearts and Photos) */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 2px 5px rgba(255, 77, 109, 0.3));
+            z-index: 1;
+        }
+
+        /* පාවෙන ෆොටෝ වල style එක */
+        .floating-img {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border: 4px solid white;
+            object-fit: cover;
+            animation: floatUp linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes floatRose {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-10px) rotate(8deg) scale(1.05); }
+            100% { transform: translateY(0) rotate(0deg) scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5); }
+            50% { transform: scale(1.06); box-shadow: 0 6px 25px rgba(255, 77, 109, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5); }
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.5); 
+                opacity: 0; 
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { 
+                transform: translateY(-20vh) translateX(50px) rotate(360deg) scale(1); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>I Love You Savishka ❤️</h1>
+        <p>ඔයා තමයි මගේ ජීවිතේ ලැබුණු ලස්සනම සහ වටිනාම දේ... 🧸✨</p>
+        
+        <div class="rose-box">🌹</div>
+
+        <a href="https://wa.me/94751178580?text=I%20miss%20you%20sudu" class="btn">Click me sudu ❤️</a>
+    </div>
+
+    <script>
+       const images = [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+];
+
+        // Hearts සාදන function එක
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            const size = Math.random() * 15 + 12;
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 4 + 4 + 's'; // ටිකක් හෙමින් යන්න හැදුවා
+            
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+
+        // Photos වටෙන් පාවෙන්න හදන function එක
+        function createFloatingImage() {
+            if (images.length === 0) return;
+            
+            const img = document.createElement('img');
+            img.classList.add('floating-img');
+            
+            // Random ලෙස photo එකක් තෝරාගැනීම
+            const randomImg = images[Math.floor(Math.random() * images.length)];
+            img.src = randomImg;
+            
+            // සයිස් එක random වෙනස් වෙන්න (70px - 120px අතර)
+            const size = Math.random() * 50 + 70;
+            img.style.width = size + 'px';
+            img.style.height = size + 'px';
+            
+            // Screen එකේ වම් හෝ දකුණු පැත්තෙන් විතරක් ෆොටෝ යන්න (මැද Container එක වැහෙන්නේ නැති වෙන්න)
+            const side = Math.random() > 0.5 ? 'left' : 'right';
+            if (side === 'left') {
+                img.style.left = Math.random() * 25 + 'vw'; // වම් පැත්තේ 0%-25% අතර
+            } else {
+                img.style.left = (Math.random() * 25 + 75) + 'vw'; // දකුණු පැත්තේ 75%-100% අතර
+            }
+            
+            img.style.animationDuration = Math.random() * 6 + 6 + 's'; // ෆොටෝ හෙමින් ලස්සනට උඩට යන්න
+            
+            document.body.appendChild(img);
+            setTimeout(() => { img.remove(); }, 12000);
+        }
+
+        // Elements screen එකට එකතු කරන කාල පරතරය
+        setInterval(createHeart, 300);
+        setInterval(createFloatingImage, 2500); // තත්පර 2.5කට සැරයක් photo එකක් වැටේ
+    </script>
+</body>
+</html>
